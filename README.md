@@ -1,5 +1,7 @@
 # Pokédex
 
+
+
 Le projet fil rouge des trois jours : un Pokédex des 151 premiers Pokémon, avec une équipe à composer.
 
 - **Lundi (JavaScript)** : récupérer les données, afficher la liste et la fiche, composer l'équipe.
@@ -63,3 +65,5 @@ Les données viennent du dépôt [pokedex-data](https://github.com/mickaellamber
 - Données et images : [PokéAPI](https://pokeapi.co/).
 - Pokémon et les noms des personnages sont des marques de Nintendo, Game Freak et The Pokémon Company. Ce dépôt sert uniquement à l'apprentissage.
 - Code sous licence MIT.
+
+- Fait par Matthieu Demaria
