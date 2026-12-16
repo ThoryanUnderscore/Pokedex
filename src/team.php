@@ -28,10 +28,10 @@ function getTeam(): array
  */
 function findPokemonName(PDO $db, int $id): ?string
 {
+    // Une requête préparée : l'id vient de l'utilisateur, il ne va jamais dans le texte du SQL.
     $statement = $db->prepare('SELECT name FROM pokemon WHERE id = :id');
     $statement->execute(['id' => $id]);
     $name = $statement->fetchColumn();
-
     return $name === false ? null : $name;
 }
 
@@ -53,24 +53,24 @@ function findPokemonName(PDO $db, int $id): ?string
  */
 function addToTeam(PDO $db, int $id): array
 {
+    // 1. Le Pokémon existe-t-il ?
     $name = findPokemonName($db, $id);
     if ($name === null) {
         return ['ok' => false, 'message' => "Ce Pokémon n'existe pas."];
     }
 
+    // 2. Les refus : déjà dans l'équipe, ou équipe pleine.
     $team = getTeam();
-
     if (in_array($id, $team, true)) {
         return ['ok' => false, 'message' => "$name est déjà dans votre équipe."];
     }
-
     if (count($team) >= TEAM_MAX) {
-        return ['ok' => false, 'message' => 'Équipe complète (6/6) : retirez un Pokémon depuis Mon équipe.'];
+        return ['ok' => false, 'message' => 'Équipe complète (' . TEAM_MAX . '/' . TEAM_MAX . ') : retirez un Pokémon depuis Mon équipe.'];
     }
 
+    // 3. Sinon : on ajoute, et on range l'équipe dans la session.
     $team[] = $id;
     $_SESSION['team'] = $team;
-
     return ['ok' => true, 'message' => "$name rejoint votre équipe !"];
 }
 
@@ -87,7 +87,6 @@ function addToTeam(PDO $db, int $id): array
  */
 function removeFromTeam(int $id): void
 {
-    $_SESSION['team'] = array_values(
-        array_filter(getTeam(), fn (int $teamId) => $teamId !== $id)
-    );
+    // On garde tous les membres sauf celui-là, puis array_values renumérote les index (0, 1, 2…).
+    $_SESSION['team'] = array_values(array_filter(getTeam(), fn (int $teamId) => $teamId !== $id));
 }
