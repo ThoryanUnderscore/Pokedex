@@ -19,7 +19,7 @@ services:
   app:
     build: .
     ports:
-      - "8080:80"
+      - "8085:80"
     environment:
       DB_HOST: db
       DB_PASSWORD: pokedex
